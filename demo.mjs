@@ -1,5 +1,8 @@
 import {chromium} from 'playwright'
-import {readFile, writeFile} from 'node:fs/promises'
+import {readFile} from 'node:fs/promises'
+import {dashboard, analyze} from './src/report.mjs'
+import {staticBuild} from './src/static.mjs'
+import * as notes from './examples/notes/journey.mjs'
 import {existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {runUpgrade} from './src/upgrade.mjs'
@@ -13,7 +16,8 @@ try {
     for (const fresh of [true,false]) {
       const count = fresh ? 1 : 100
       const expected = Array.from({length:count}, (_,i) => 'EXP-' + (i+1) + ' / ' + (125+i*17) + ' cents')
-      const {baseline, upgraded, persisted, errors} = await runUpgrade(browser,{
+      const run = await runUpgrade(browser,{
+        capture:true,
         before:build(fresh ? target : 'original'), after:build(target),
         prepare:async page => {
           const add = page.getByRole('button')
@@ -21,19 +25,26 @@ try {
         },
         observe:page => page.locator('li').allTextContents()
       })
+      const {baseline, upgraded, persisted, errors} = run
       assert.deepEqual(errors, [])
       assert.deepEqual(baseline, expected)
       const control = !fresh && target === 'faulty'
       assert.deepEqual(upgraded, control ? [] : expected)
       assert.deepEqual(persisted, control ? [] : expected)
-      results.push({target, journey:fresh?'Fresh install':'Returning user', before:baseline.length,
-        after:upgraded.length, reload:persisted.length, result:control?'LOSS DETECTED':'PASS'})
+      results.push({title:fresh?'Expenses · Fresh install':'Expenses · Returning user',
+        build: fresh ? target+' → reload' : 'original → '+target, ...analyze(run), images:run.images})
     }
   }
-  console.table(results)
-  await writeFile('report.html', await readFile('report.template.html','utf8').then(t=>t
-    .replace('BROWSER_VERSION',browser.version()).replace('RUN_TIME',new Date().toISOString())
-    .replace('RESULT_ROWS', results.map(r=>'<tr>'+Object.values(r).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''))))
+  for (const target of ['broken','fixed']) {
+    const run = await runUpgrade(browser,{before:await staticBuild('examples/notes/v1'),
+      after:await staticBuild('examples/notes/'+target), ...notes, capture:true})
+    const result = analyze(run)
+    assert.equal(result.status,target==='broken'?'FAIL':'PASS')
+    assert.deepEqual(result.errors,[])
+    results.push({title:'Notes · Returning user',build:'v1 → '+target,...result,images:run.images})
+  }
+  console.table(results.map(({title,build,status,counts})=>({title,build,status,counts:counts.join('/')})))
+  await dashboard('report.html',browser,results,true)
 } finally {
   await browser.close()
 }

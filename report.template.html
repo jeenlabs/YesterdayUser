@@ -1,8 +1,144 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>YesterdayUser | Upgrade experiment</title>
-<style>body{background:#f5f6f1;color:#162e36;font:17px/1.55 system-ui;margin:7vh auto;padding:0 5%;max-width:960px}header{font-weight:750;border-bottom:2px solid;padding-bottom:18px}small{font:14px monospace}h1{font-size:clamp(32px,5vw,58px);line-height:1.06;letter-spacing:-.045em;max-width:800px}div{overflow:auto}table{width:100%;border-collapse:collapse;background:white;text-align:left;white-space:nowrap}td,th{padding:15px;border-bottom:1px solid #ccd5d2}th{background:#162e36;color:white}td:last-child{font-weight:bold;color:#087356}tr:nth-child(2) td{background:#ffede5;color:#a52e0a}p{max-width:760px}footer{margin-top:32px;color:#506671}</style>
-<header>YesterdayUser &nbsp; / &nbsp; 01 &nbsp; · &nbsp; Expense ledger</header>
-<h1>Both builds pass on a fresh install. Only one keeps all 100 expenses.</h1>
-<p>The faulty build overwrites the old list with an empty one. The fixed build converts it to the new format. Each returning-user test starts with the same synthetic records.</p>
-<div><table><thead><tr><th>Build</th><th>Journey</th><th>Before</th><th>After</th><th>Reload</th><th>Result</th></tr></thead><tbody>RESULT_ROWS</tbody></table></div>
-<p>The test compares every visible expense ID and amount in order. The red row is a deliberate failure used to check that the experiment catches data loss.</p>
-<footer><small>Playwright · Chromium engine BROWSER_VERSION · RUN_TIME</small></footer></html>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>YesterdayUser | Regression report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#182434;font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:#122437;color:white}main,header>div{max-width:1310px;margin:auto;padding:0 4%}
+header>div,.line,.tabs,.brand,.metric,figcaption{display:flex;align-items:center;gap:12px}
+header>div,.line,figcaption{justify-content:space-between}header>div{min-height:68px}
+.brand{font-size:19px;letter-spacing:-.6px}svg{width:32px;color:#72e0c0}
+button,a{font:inherit;color:inherit;cursor:pointer}button{border:1px solid #dce2ea;border-radius:7px;background:white;padding:8px 14px;font-weight:600}
+button:hover{background:#edf4f8}button:focus-visible,a:focus-visible{outline:3px solid #419ff3}
+header button{color:#172b3a;background:#90efd5;border:0}h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(26px,3vw,34px);letter-spacing:-1.3px}h2{font-size:21px;letter-spacing:-.55px}h3{font-size:15px}
+p,small,footer{color:#59697d}small{font-size:13px}main>.line{padding:28px 0 21px;flex-wrap:wrap}
+.metric{gap:20px}.metric b{display:block;font-size:25px;line-height:1.15}.metric div{border-left:1px solid #d4dce5;padding-left:20px}
+.bad{color:#b53326}.good{color:#007557}
+#grid{display:grid;grid-template-columns:284px minmax(0,1fr);gap:20px;align-items:start}
+aside,article,dialog{border:1px solid #dbe2eb;background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 8px #193a5605}
+article{padding:24px}aside h3{margin:18px 16px 12px}.tabs{gap:3px;background:#eff2f6;border-radius:8px;padding:3px}
+aside .tabs{margin:0 14px 15px}.tabs button{background:none;border:0;padding:6px 10px;color:#536377;font-size:13px;flex:1;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:white;color:#132b42;box-shadow:0 1px 4px #14284222}
+#list button{width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid #e7ebf0;padding:15px 12px;display:flex;gap:9px;align-items:baseline}
+#list button[aria-pressed=true]{background:#ebf4ff;box-shadow:inset 3px 0 #2369c7}
+#list small{display:block;font:13px monospace;margin-top:5px;font-weight:400}
+i{font:700 13px system-ui;background:#dbf6ec;border-radius:50%;display:inline-grid;place-items:center;width:19px;height:19px}
+i.bad,.pill.bad{background:#ffe8e4}.pill{background:#dbf6ec;padding:4px 10px;border-radius:5px;font-size:12px;font-weight:700}
+#summary{border-block:1px solid #e4e9f0;padding:16px 0;margin:18px 0;font-size:16px;font-weight:600}
+.line{flex-wrap:wrap}#shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 20px}
+figure{border:1px solid #dbe2eb;border-radius:9px;overflow:hidden}
+figcaption{padding:9px 12px;font-size:13px;font-weight:600}figure button{padding:0;width:100%;display:block;cursor:zoom-in;border:none;border-radius:0}
+img{width:100%;display:block}table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;padding:9px;border-bottom:1px solid #e4e9ef;overflow-wrap:anywhere}
+th{background:#f4f6f9;font-size:12px;color:#52627a}th:first-child{width:60px}td{font:13px/1.5 monospace;white-space:pre-wrap}
+#rows{max-height:270px;overflow:auto;margin-top:10px}th{position:sticky;top:0}
+footer{padding:20px 0 32px;font-size:13px}dialog{width:min(96vw,1100px);padding:12px;overflow:auto}dialog::backdrop{background:#0a182edb}dialog img{margin-top:10px}
+#errors{white-space:pre-wrap;overflow-wrap:anywhere}#list:empty:after{display:block;content:'No matching journeys';padding:20px}
+@media(max-width:850px){#grid{grid-template-columns:1fr}#list{max-height:180px;overflow:auto}article{padding:16px}.metric div:first-child{border:0;padding:0}}
+@media(max-width:560px){#shots{grid-template-columns:1fr}.brand{font-size:16px}header button{font-size:12px}.metric{gap:12px}.metric div{padding-left:12px}h2{font-size:18px}}
+</style>
+<header><div><b class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v8h8M5 13a12 12 0 1 1 1 10M17 10v7l5 3"/></svg>YesterdayUser</b><button id="export">↓ &nbsp; Export JSON</button></div></header>
+<main>
+<div class="line"><div><h1>Regression report</h1><p id="stamp"></p></div><div class="metric" id="metrics"></div></div>
+<div id="grid">
+<aside><h3>Test journeys</h3><div id="filters" class="tabs"></div><div id="list"></div></aside>
+<article>
+<div class="line"><h2 id="title"></h2><span id="verdict"></span></div>
+<p id="build"></p><div id="summary" aria-live="polite"></div>
+<div class="line"><h3>Visual evidence</h3><div id="stages" class="tabs"></div></div>
+<div id="shots"></div>
+<h3 id="diff"></h3><div id="rows"></div><p id="errors" class="bad"></p>
+</article></div><footer id="foot"></footer>
+</main>
+<dialog><div class="line"><b id="caption"></b><a download="capture.png">Download PNG</a><button id="close">Close</button></div><img alt="Full browser viewport"></dialog>
+<script>
+const data=RUN_DATA
+const $=id=>document.getElementById(id)
+const {runs}=data
+const failures=runs.filter(r=>r.status==='FAIL')
+let filter='All', current=failures[0]||runs[0], step=1
+function add(parent,tag,text,cls){
+ const node=document.createElement(tag)
+ node.textContent=text
+ if(cls) node.className=cls
+ parent.append(node)
+ return node
+}
+function tabs(id,choices,selected,select){
+ const parent=$(id)
+ parent.replaceChildren()
+ choices.forEach(label=>{
+  const b=add(parent,'button',label)
+  b.setAttribute('aria-pressed',selected===label)
+  b.onclick=()=>{select(label);draw();parent.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+ })
+}
+$('stamp').textContent=(data.demo?'Synthetic demo · Two intentional failures':'Local run')+'  ·  '+new Date(data.time).toLocaleString()
+for(const [label,value,cls] of [['Journeys',runs.length],['Passed',runs.length-failures.length,'good'],['Failed',failures.length,'bad'],['Captures',runs.length*3]]){
+ const box=add($('metrics'),'div','')
+ add(box,'b',value,cls);add(box,'small',label)
+}
+$('foot').textContent='Browser '+data.engine+'  ·  '+(data.demo?'The two intentional regressions test for lost expenses and changed note text. ':'')+'Screenshots show the viewport. Results compare ordered record values.'
+const modal=document.querySelector('dialog')
+$('close').onclick=()=>modal.close()
+function shot(label,i){
+ const url='data:image/png;base64,'+current.images[i]
+ const fig=add($('shots'),'figure','')
+ const cap=add(fig,'figcaption',label)
+ add(cap,'small',current.counts[i]+' rows')
+ const button=add(fig,'button','')
+ const image=add(button,'img','')
+ image.src=url;image.alt='Enlarge '+label
+ button.onclick=()=>{
+  modal.querySelector('img').src=url
+  modal.querySelector('a').href=url
+  modal.querySelector('a').download='stage-'+i+'.png'
+  $('caption').textContent=label
+  modal.showModal()
+ }
+}
+function draw(){
+ const visible=runs.filter(r=>filter==='All'||(filter==='Failed')===(r.status==='FAIL'))
+ if(!visible.includes(current)) current=visible[0]
+ tabs('filters',['All','Failed','Passed'].filter(f=>f==='All'||(f==='Failed'?failures.length:runs.length-failures.length)),filter,f=>filter=f)
+ $('list').replaceChildren()
+ for(const r of visible){
+  const b=add($('list'),'button','')
+  const bad=r.status==='FAIL'
+  b.setAttribute('aria-pressed',r===current)
+  add(b,'i',bad?'×':'✓',bad?'bad':'good')
+  add(add(b,'span',r.title),'small',r.build)
+  b.onclick=()=>{current=r;draw();$('list').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+ }
+ const {title,build,status,changes,errors,counts}=current
+ $('title').textContent=title;$('build').textContent=build
+ $('verdict').textContent=status;$('verdict').className='pill '+(status==='FAIL'?'bad':'good')
+ const labels=['After upgrade','After reload']
+ tabs('stages',labels,labels[step-1],s=>step=labels.indexOf(s)+1)
+ const diffs=changes.filter(d=>d.stage===(step===1?'upgraded':'persisted'))
+ const delta=counts[step]-counts[0]
+ $('summary').className=diffs.length||errors.length?'bad':'good'
+ $('summary').textContent=(delta?Math.abs(delta)+(delta<0?' fewer':' more')+' rows':diffs.length?diffs.length+' changed rows':'All records match')+'  ·  '+counts[0]+' → '+counts[step]+' records'
+ $('shots').replaceChildren();shot('Baseline',0);shot(labels[step-1],step)
+ $('diff').textContent='Row differences ('+diffs.length+')'
+ $('rows').replaceChildren()
+ if(diffs.length){
+  const table=add($('rows'),'table','')
+  const tr=add(table,'tr','')
+  for(const text of ['Row','Expected','Observed']) add(tr,'th',text)
+  for(const d of diffs){
+   const row=add(table,'tr','')
+   add(row,'td',d.row);add(row,'td',d.expected??'—');add(row,'td',d.actual??'Missing','bad')
+  }
+ }else add($('rows'),'p','Every observed value matches its baseline position.')
+ $('errors').textContent=errors.join('\n')
+}
+$('export').onclick=()=>{
+ const link=document.createElement('a')
+ const json=JSON.stringify(data,(key,val)=>key==='images'?undefined:val,2)
+ link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+ link.download='yesterdayuser.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+draw()
+</script></html>

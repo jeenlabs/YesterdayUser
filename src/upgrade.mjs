@@ -2,7 +2,7 @@ import {createServer} from 'node:http'
 import {once} from 'node:events'
 
 // Serve both releases at one origin so the browser keeps its own state.
-export async function runUpgrade(browser, {before, after, prepare, observe}) {
+export async function runUpgrade(browser, {before, after, prepare, observe, capture=false}) {
   let release = before
   const server = createServer(async (req, res) => {
     try {
@@ -21,17 +21,23 @@ export async function runUpgrade(browser, {before, after, prepare, observe}) {
   try {
     context = await browser.newContext({serviceWorkers:'block'})
     const page = await context.newPage()
+    const images = []
+    async function snapshot() {
+      const rows = await observe(page)
+      if (capture) images.push((await page.screenshot({animations:'disabled'})).toString('base64'))
+      return rows
+    }
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto('http://127.0.0.1:' + server.address().port)
     await prepare(page)
     await page.reload()
-    const baseline = await observe(page)
+    const baseline = await snapshot()
     release = after
     await page.reload()
-    const upgraded = await observe(page)
+    const upgraded = await snapshot()
     await page.reload()
-    return {baseline, upgraded, persisted:await observe(page), errors}
+    return {baseline, upgraded, persisted:await snapshot(), errors, images}
   } finally {
     server.close()
     await context?.close()
