@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Editor v2</title>
+<style>
+body{margin:6% auto;max-width:900px;font:24px system-ui;color:#16354b;background:#ebf2f4}
+main{background:white;border-radius:22px;padding:42px}h1{margin:0 0 25px;font-size:44px}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:18px;border:2px solid #bdd1d6;border-radius:12px;height:160px}
+button{font:inherit;background:#164b5d;color:white;border:0;border-radius:9px;padding:12px 20px;margin:18px 8px 0 0}
+output{display:block;margin-top:24px;color:#17614a}output[data-error]{color:#ad2e12}
+</style>
+<main><h1>Draft editor · v2</h1><textarea aria-label="Draft" placeholder="Write a draft"></textarea>
+<button id="preview">Preview</button><button id="check">Check for update</button>
+<output>Editing</output></main>
+<script type="module">
+const field=document.querySelector('textarea')
+const message=document.querySelector('output')
+field.value=sessionStorage.getItem('sampleDraft') ?? ''
+field.oninput=()=>sessionStorage.setItem('sampleDraft',field.value)
+document.querySelector('#check').onclick=async ()=>{
+  const version=await (await fetch('./version.json')).json()
+  message.textContent='Version '+version+' available'
+}
+document.querySelector('#preview').onclick=async ()=>{
+  try {message.textContent=(await import('./preview-v2.js')).status}
+  catch {message.textContent='Preview unavailable'; message.dataset.error='true'}
+  message.dataset.loaded='true'
+}
+</script></html>

@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "check:tab": "node cli.mjs --before examples/editor/v1 --after examples/editor/fixed --journey examples/editor/tab.mjs",
+    "check:draft": "node cli.mjs --before examples/editor/v1 --after examples/editor/fixed --journey examples/editor/draft.mjs",
     "test": "node --test test/*.test.mjs && node demo.mjs && node test/dashboard.mjs",
     "check:notes": "node cli.mjs --before examples/notes/v1 --after examples/notes/fixed --journey examples/notes/journey.mjs"
   },

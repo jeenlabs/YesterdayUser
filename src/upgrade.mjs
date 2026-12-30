@@ -2,7 +2,11 @@ import {createServer} from 'node:http'
 import {once} from 'node:events'
 
 // Serve both releases at one origin so the browser keeps its own state.
-export async function runUpgrade(browser, {before, after, prepare, observe, capture=false}) {
+export async function runUpgrade(browser, {before, after, prepare, observe, afterDeploy, afterReload, capture=false}) {
+  const active = typeof afterDeploy === 'function'
+  if (afterDeploy !== undefined && !active) throw Error('afterDeploy must be a function')
+  if (afterReload !== undefined && (!active || typeof afterReload !== 'function'))
+    throw Error('afterReload requires active mode and a function')
   let release = before
   const server = createServer(async (req, res) => {
     try {
@@ -22,22 +26,31 @@ export async function runUpgrade(browser, {before, after, prepare, observe, capt
     context = await browser.newContext({serviceWorkers:'block'})
     const page = await context.newPage()
     const images = []
+    let stage = 'baseline'
     async function snapshot() {
-      const rows = await observe(page)
+      const rows = await observe(page,stage)
       if (capture) images.push((await page.screenshot({animations:'disabled'})).toString('base64'))
       return rows
     }
     const errors = []
-    page.on('pageerror', error => errors.push(error.message))
+    page.on('pageerror', error => errors.push(stage+': '+error.message))
+    page.on('response', response=>{
+      if(response.status()>=400 && ['script','document','stylesheet'].includes(response.request().resourceType()))
+        errors.push(stage+': HTTP '+response.status()+' '+new URL(response.url()).pathname)
+    })
     await page.goto('http://127.0.0.1:' + server.address().port)
     await prepare(page)
-    await page.reload()
+    if (!active) await page.reload()
     const baseline = await snapshot()
+    stage = 'upgraded'
     release = after
-    await page.reload()
+    if (active) await afterDeploy(page)
+    else await page.reload()
     const upgraded = await snapshot()
+    stage = 'persisted'
     await page.reload()
-    return {baseline, upgraded, persisted:await snapshot(), errors, images}
+    if (afterReload) await afterReload(page)
+    return {baseline, upgraded, persisted:await snapshot(), errors, images,active}
   } finally {
     server.close()
     await context?.close()

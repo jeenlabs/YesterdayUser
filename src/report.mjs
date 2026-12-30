@@ -1,6 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises'
 
-export function analyze({baseline,upgraded,persisted,errors}) {
+export function analyze({baseline,upgraded,persisted,errors,active=false}) {
   const counts = [baseline,upgraded,persisted].map(rows=>{
     if (!Array.isArray(rows) || !rows.every(value=>typeof value==='string'))
       throw Error('observe() must return an array of strings')
@@ -17,7 +17,31 @@ export function analyze({baseline,upgraded,persisted,errors}) {
     }
     if (changes[start]) differences.push(changes[start])
   }
-  return {status:changes.length||errors.length?'FAIL':'PASS',counts,differences,changes,errors}
+  const status=changes.length||errors.length?'FAIL':'PASS'
+  const result={status,active,counts,differences,changes,errors}
+  if(status==='FAIL') result.repair=repairPrompt(result)
+  return result
+}
+
+// Only use generated labels and numbers. Do not paste page text into model instructions.
+function repairPrompt({active,counts,changes,errors}) {
+  const steps = active
+    ? 'Keep the old tab open while switching builds. Run afterDeploy before reloading, then verify the reloaded page.'
+    : 'Save records in the old build, reload to confirm them, switch builds on the same origin and reload twice.'
+  const mismatch = ['upgraded','persisted'].map(stage=>{
+    const rows=changes.filter(c=>c.stage===stage)
+    const label=stage==='persisted'?'Reload':active?'Open tab':'Upgrade'
+    return label+': '+rows.length+' differences'+(rows.length?' starting at position '+rows[0].row:'')+'.'
+  })
+  const missingAsset=errors.some(e=>e.includes('HTTP 404'))
+  const advice=missingAsset
+    ? 'Inspect missing asset requests. Check whether previous build assets remain available. Preserve pending edits before any recovery reload.'
+    : active
+      ? 'Trace input state through the update and reload. Preserve permitted draft fields per tab and restore them without submitting. Exclude sensitive fields.'
+      : 'Trace serialization, migration and rendering. Compare values and order before writing the new format. Avoid overwriting legacy records on read failure.'
+  return ['Investigate the selected YesterdayUser journey. '+steps,
+    'Observed counts: '+counts.join(' → ')+'. '+mismatch.join(' ')+' Browser errors: '+errors.length+'.',
+    advice,'Confirm the cause before editing. Add a failing regression test and the smallest fix. Rerun the same journey. Require exact baseline values at both checkpoints and zero browser errors. Keep the original assertions.'].join('\n')
 }
 
 export async function dashboard(path,browser,runs,demo=false) {

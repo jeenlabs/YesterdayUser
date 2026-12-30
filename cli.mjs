@@ -18,12 +18,12 @@ async function main() {
   if (!values.before || !values.after || !values.journey) throw Error(usage)
   const before = await staticBuild(values.before)
   const after = await staticBuild(values.after)
-  const {prepare, observe} = await import(pathToFileURL(values.journey).href)
+  const {prepare, observe, afterDeploy, afterReload} = await import(pathToFileURL(values.journey).href)
   if (typeof prepare !== 'function' || typeof observe !== 'function')
     throw Error('Journey must export prepare(page) and observe(page)')
   const browser = await chromium.launch(existsSync(chromium.executablePath()) ? {} : {channel:'msedge'})
   try {
-    const run = await runUpgrade(browser,{before, after, prepare, observe, capture:!!values.report})
+    const run = await runUpgrade(browser,{before, after, prepare, observe, afterDeploy, afterReload, capture:!!values.report})
     const result = analyze(run)
     if (values.report) await dashboard(values.report,browser,[{
       title:basename(values.journey), build:basename(values.before)+' → '+basename(values.after),

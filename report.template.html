@@ -46,18 +46,24 @@ footer{padding:20px 0 32px;font-size:13px}dialog{width:min(96vw,1100px);padding:
 <article>
 <div class="line"><h2 id="title"></h2><span id="verdict"></span></div>
 <p id="build"></p><div id="summary" aria-live="polite"></div>
+<details id="repair"><summary>Repair prompt</summary><p id="advice"></p><a download="repair.txt" id="save">Download prompt</a></details>
 <div class="line"><h3>Visual evidence</h3><div id="stages" class="tabs"></div></div>
 <div id="shots"></div>
 <h3 id="diff"></h3><div id="rows"></div><p id="errors" class="bad"></p>
 </article></div><footer id="foot"></footer>
 </main>
 <dialog><div class="line"><b id="caption"></b><a download="capture.png">Download PNG</a><button id="close">Close</button></div><img alt="Full browser viewport"></dialog>
+<style>
+#repair{margin-bottom:16px;background:#eef4fa;padding:12px 15px;border-radius:9px}
+summary{cursor:pointer;font-weight:600}#advice{white-space:pre-line;line-height:1.7;margin:12px 0;color:#263b51}
+#save{font-weight:600;color:#1757ad}#errors{margin-top:12px;overflow-wrap:anywhere}
+</style>
 <script>
 const data=RUN_DATA
 const $=id=>document.getElementById(id)
 const {runs}=data
 const failures=runs.filter(r=>r.status==='FAIL')
-let filter='All', current=failures[0]||runs[0], step=1
+let filter='All', current=failures[0]||runs[0], step=current.differences[0]?.stage==='persisted'?2:1
 function add(parent,tag,text,cls){
  const node=document.createElement(tag)
  node.textContent=text
@@ -74,12 +80,12 @@ function tabs(id,choices,selected,select){
   b.onclick=()=>{select(label);draw();parent.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
  })
 }
-$('stamp').textContent=(data.demo?'Synthetic demo · Two intentional failures':'Local run')+'  ·  '+new Date(data.time).toLocaleString()
+$('stamp').textContent=(data.demo?'Synthetic demo · '+failures.length+' intentional failures':'Local run')+'  ·  '+new Date(data.time).toLocaleString()
 for(const [label,value,cls] of [['Journeys',runs.length],['Passed',runs.length-failures.length,'good'],['Failed',failures.length,'bad'],['Captures',runs.length*3]]){
  const box=add($('metrics'),'div','')
  add(box,'b',value,cls);add(box,'small',label)
 }
-$('foot').textContent='Browser '+data.engine+'  ·  '+(data.demo?'The two intentional regressions test for lost expenses and changed note text. ':'')+'Screenshots show the viewport. Results compare ordered record values.'
+$('foot').textContent='Browser '+data.engine+'  ·  Screenshots show the viewport. Results compare ordered values. Repair prompts are generated locally from test results.'
 const modal=document.querySelector('dialog')
 $('close').onclick=()=>modal.close()
 function shot(label,i){
@@ -109,12 +115,15 @@ function draw(){
   b.setAttribute('aria-pressed',r===current)
   add(b,'i',bad?'×':'✓',bad?'bad':'good')
   add(add(b,'span',r.title),'small',r.build)
-  b.onclick=()=>{current=r;draw();$('list').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+  b.onclick=()=>{current=r;step=r.differences[0]?.stage==='persisted'?2:1;draw();$('list').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
  }
  const {title,build,status,changes,errors,counts}=current
  $('title').textContent=title;$('build').textContent=build
  $('verdict').textContent=status;$('verdict').className='pill '+(status==='FAIL'?'bad':'good')
- const labels=['After upgrade','After reload']
+ $('repair').hidden=!current.repair
+ $('advice').textContent=current.repair||''
+ $('save').href='data:text/plain;charset=utf-8,'+encodeURIComponent(current.repair||'')
+ const labels=[current.active?'Open tab':'After upgrade','After reload']
  tabs('stages',labels,labels[step-1],s=>step=labels.indexOf(s)+1)
  const diffs=changes.filter(d=>d.stage===(step===1?'upgraded':'persisted'))
  const delta=counts[step]-counts[0]
@@ -129,7 +138,7 @@ function draw(){
   for(const text of ['Row','Expected','Observed']) add(tr,'th',text)
   for(const d of diffs){
    const row=add(table,'tr','')
-   add(row,'td',d.row);add(row,'td',d.expected??'—');add(row,'td',d.actual??'Missing','bad')
+   add(row,'td',d.row);add(row,'td',d.expected===null?'—':JSON.stringify(d.expected));add(row,'td',d.actual===null?'Missing':JSON.stringify(d.actual),'bad')
   }
  }else add($('rows'),'p','Every observed value matches its baseline position.')
  $('errors').textContent=errors.join('\n')

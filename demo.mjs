@@ -43,6 +43,23 @@ try {
     assert.deepEqual(result.errors,[])
     results.push({title:'Notes · Returning user',build:'v1 → '+target,...result,images:run.images})
   }
+  for (const key of ['tab','draft']) {
+    const journey=await import('./examples/editor/'+key+'.mjs')
+    for (const target of ['broken','fixed']) {
+      const run=await runUpgrade(browser,{before:await staticBuild('examples/editor/v1'),
+        after:await staticBuild('examples/editor/'+target), ...journey,capture:true})
+      const result=analyze(run)
+      const broken=target==='broken'
+      assert.equal(result.status,broken?'FAIL':'PASS')
+      assert.deepEqual(result.changes.map(d=>d.stage),broken?[key==='tab'?'upgraded':'persisted']:[])
+      if (broken && key==='tab') assert.ok(result.errors.some(e=>e.includes('HTTP 404 /preview-v1.js')))
+      else assert.deepEqual(result.errors,[])
+      if (broken && key==='draft') assert.deepEqual(run.persisted,[''])
+      results.push({title:key==='tab'?'Editor · Open tab':'Editor · Unsaved draft',
+        build:'v1 → '+target,...result,images:run.images})
+    }
+  }
+  assert.equal(results.filter(r=>r.status==='FAIL').length,4)
   console.table(results.map(({title,build,status,counts})=>({title,build,status,counts:counts.join('/')})))
   await dashboard('report.html',browser,results,true)
 } finally {
