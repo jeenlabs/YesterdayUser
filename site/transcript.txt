@@ -1,0 +1,14 @@
+YesterdayUser | 48-second captioned walkthrough
+
+00:00  A fresh install passes. What happens to the tab that was already open?
+00:04  A new user saves an expense. The new build passes.
+00:08  The same build opens an old ledger. All 100 expenses disappear.
+00:12  The fixed migration keeps every ID and amount after reload.
+00:16  Two notes remain, yet both changed case. Counting rows misses this.
+00:20  The old tab asks for a script the new release no longer serves.
+00:24  This unsent draft survives the switch but turns blank on reload.
+00:28  Download a repair prompt without including the draft text.
+00:32  We tested two historical TodoMVC builds. Both work on their own.
+00:36  After the upgrade, two tasks remain in storage but none render.
+00:40  IT-Tools kept the French preference through upgrade and reload.
+00:44  Run the checks on your next release. github.com/jeenlabs/YesterdayUser
