@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>YesterdayUser | Upgrade experiment</title>
+<style>body{background:#f5f6f1;color:#162e36;font:17px/1.55 system-ui;margin:7vh auto;padding:0 5%;max-width:960px}header{font-weight:750;border-bottom:2px solid;padding-bottom:18px}small{font:14px monospace}h1{font-size:clamp(32px,5vw,58px);line-height:1.06;letter-spacing:-.045em;max-width:800px}div{overflow:auto}table{width:100%;border-collapse:collapse;background:white;text-align:left;white-space:nowrap}td,th{padding:15px;border-bottom:1px solid #ccd5d2}th{background:#162e36;color:white}td:last-child{font-weight:bold;color:#087356}tr:nth-child(2) td{background:#ffede5;color:#a52e0a}p{max-width:760px}footer{margin-top:32px;color:#506671}</style>
+<header>YesterdayUser &nbsp; / &nbsp; 01 &nbsp; · &nbsp; Expense ledger</header>
+<h1>Both builds pass on a fresh install. Only one keeps all 100 expenses.</h1>
+<p>The faulty build overwrites the old list with an empty one. The fixed build converts it to the new format. Each returning-user test starts with the same synthetic records.</p>
+<div><table><thead><tr><th>Build</th><th>Journey</th><th>Before</th><th>After</th><th>Reload</th><th>Result</th></tr></thead><tbody>RESULT_ROWS</tbody></table></div>
+<p>The test compares every visible expense ID and amount in order. The red row is a deliberate failure used to check that the experiment catches data loss.</p>
+<footer><small>Playwright · Chromium engine BROWSER_VERSION · RUN_TIME</small></footer></html>

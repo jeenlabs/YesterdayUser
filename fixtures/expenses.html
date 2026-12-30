@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Ledger • sample app</title>
+<style>body{font:18px system-ui;margin:5% auto;max-width:540px;color:#183643}button{font:inherit;padding:10px}li{padding:6px;border-bottom:1px solid #ddd}</style>
+<h1>Expenses</h1><button>Add sample expense</button><ol></ol>
+<script>
+const build = "__BUILD__"
+const saved = JSON.parse(localStorage.getItem('ledger') || 'null')
+let rows
+if (build === 'original') rows = saved ?? []
+else if (Array.isArray(saved)) {
+  // The faulty upgrade discards the legacy array when saving the new format.
+  rows = build === 'fixed' ? saved : []
+} else rows = saved?.entries ?? []
+
+function save() {
+  localStorage.setItem('ledger', JSON.stringify(build === 'original' ? rows : {version:2, entries:rows}))
+}
+function append(row) {
+  const item = document.createElement('li')
+  item.textContent = row.id + ' / ' + row.cents + ' cents'
+  document.querySelector('ol').append(item)
+}
+rows.forEach(append)
+save()
+document.querySelector('button').onclick = () => {
+  const row = {id:'EXP-' + (rows.length + 1), cents: 125 + rows.length * 17}
+  rows.push(row)
+  save()
+  append(row)
+}
+</script>
