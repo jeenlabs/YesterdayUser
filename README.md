@@ -1,12 +1,25 @@
 # YesterdayUser
 
-Can a release pass a fresh install and still erase a returning user's work? This Playwright experiment demonstrates exactly that with a synthetic expense ledger.
+Test what happens to people **already using your web app** when a deployment lands. YesterdayUser serves two static builds at one local address and checks what a real browser displays before the switch, during the upgrade and after a reload.
 
-[Open the recorded results](report.html) · [Experiment notes](docs/experiment-01.md)
+[Download v1.0.0](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0) · [Codex Evidence Pack](evidence/README.md) · [Submission checklist](SUBMISSION.md)
 
-## Run locally
+![Report showing an upgrade that erases 100 expenses](evidence/desktop.png)
 
-Use Node.js 22 or newer. From this directory run:
+## Try it in three minutes
+
+Download the release and open `report.html` in a browser. The standalone report contains 30 viewport captures from 10 synthetic journeys. Four failures are deliberate. Choose **Failed**, select a journey and compare both checkpoints. Click any capture to enlarge it. Expand **Repair prompt** for a downloadable debugging brief. Export JSON saves all comparisons without the image data.
+
+| Journey | Broken build | Repair verified |
+| --- | --- | --- |
+| Expenses | Both fresh installs work, yet the upgrade drops 100 entries | Convert the original array without losing IDs or amounts |
+| Notes | Both notes change case with no count change | Keep exact text |
+| Open tab | An existing page requests a retired preview module and receives HTTP 404 | Serve the old module alongside the new one |
+| Unsaved draft | A draft survives the switch but vanishes on reload | Restore the synthetic draft from tab storage |
+
+## Reproduce from source
+
+Use Node.js 24, npm and Chromium. With Microsoft Edge installed you may skip the browser download. Run from the extracted project directory.
 
 ```sh
 npm ci
@@ -14,29 +27,31 @@ npx playwright install chromium
 npm test
 ```
 
-The browser install is optional on a machine with Microsoft Edge. Each test uses a temporary browser context and a loopback server. No account or API key is required.
+The test suite includes negative controls. Success means the expected defects were detected and their repairs held. It refreshes report.html and writes dashboard previews to artifacts/. No AI subscription or API key is required. The first installation requires internet access.
 
-The demo expects the faulty upgrade to lose 100 rows. An exit code of zero means both the failure and repair were reproduced. Only a completed run refreshes report.html. A failed run leaves any prior report intact.
-
-## Read the dashboard
-
-Open [report.html](report.html) in a browser. All six synthetic journeys and 18 viewport captures are embedded. Filter by outcome, select a journey and compare baseline with either the upgrade or the reload. Click a screenshot to enlarge or save it. Export JSON includes every journey and all positional differences without image bytes.
-
-The red expense and notes results are intentional controls. The runner compares strings in order. A single insertion can shift multiple positions. Screenshots help explain the results and are not pixel-diff assertions.
-
-## Check two static builds
+## Check a release
 
 ```sh
-node cli.mjs --before examples/notes/v1 --after examples/notes/broken --journey examples/notes/journey.mjs
+node cli.mjs --before examples/editor/v1 --after examples/editor/broken --journey examples/editor/draft.mjs --report draft.html
+npm run check:draft
+npm run check:tab
 npm run check:notes
 ```
 
-Append `--report notes.html` to the direct Node command to capture a standalone report, including on a detected regression. Choose a fresh filename each time. Existing files are protected. Screenshots are opt-in on the CLI. Use synthetic inputs and review visible content before sharing. Report generation requires a completed journey. Setup errors exit 2.
+The first command should exit 1 and show one empty field after reload. The three fixed controls should exit 0. JSON on stdout contains the first mismatch per stage, browser errors and a locally generated repair prompt for failures. Exit 2 means execution or input failed. Opt in to an HTML report with a fresh .html filename. Existing reports are protected. A journey that throws or times out does not produce a completed report.
 
-The first command exits 1. Two rows remain but their text changes. The second checks the fixed build and exits 0. Invalid input and execution failures exit 2. JSON counts show the baseline, upgrade and second reload. Differences show the first changed row per stage.
+### Write a journey
 
-Supply two trusted static folders with index.html at their roots. Copy the [journey](examples/notes/journey.mjs). Export async prepare(page) to create synthetic data and observe(page) to wait for the UI and return an ordered array of stable strings. The baseline must be nonempty. The page reloads at the current URL, so finish preparation at a path served by both builds.
+Use two trusted static folders with index.html at their roots. Copy [notes](examples/notes/journey.mjs) for stored values, [tab](examples/editor/tab.mjs) for lazy loading or [draft](examples/editor/draft.mjs) for unsaved forms.
 
-Journey files execute as local Node code. Use dedicated public build folders and trusted apps only. Apps can make network requests and reports can contain observed values. No backend simulation, service workers, SPA route fallback or live tab switching yet.
+1. Export async `prepare(page)` to create synthetic state. Check that setup succeeded.
+2. Export async `observe(page, stage)` to wait for readiness and return stable ordered strings. The baseline array must have at least one item. Stage values are `baseline`, `upgraded` and `persisted`.
+3. In standard mode the runner reloads before the baseline, switches builds and reloads twice. Export async `afterDeploy(page)` for active mode. This skips both the baseline reload and the immediate upgrade reload. Interact with the old document after the server switches. Optionally export `afterReload(page)` to exercise the new document after the final reload.
 
-[GFG submission checklist](SUBMISSION.md) · [Codex Evidence Pack](evidence/README.md)
+A mismatch, page exception or HTTP error for a script, stylesheet or document fails the check. Rows compare by position. Reordering may cause several differences. Screenshots provide evidence, not pixel assertions. Repair prompts use fixed instructions, counts and error categories. They never automatically change the application.
+
+### Boundaries
+
+Run only trusted code. Journey modules execute as Node programs. Use synthetic input and dedicated build directories. Pages can access the network. Review screenshots, observed strings and errors before sharing. Service workers are blocked and local assets use no-store. This tool does not simulate a CDN, backend migration, SPA fallback routing or every browser cache policy. The draft example uses a non-sensitive sample field only.
+
+[Original experiment](docs/experiment-01.md) · [Automated checks](https://github.com/jeenlabs/YesterdayUser/actions)

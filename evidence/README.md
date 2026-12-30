@@ -12,7 +12,7 @@ GFG names Understand and Automate publicly. The six intermediate headings below 
 |---|---|
 | Understand | Problem above and [experiment question](../docs/experiment-01.md). |
 | Plan | Compare new and returning profiles, keep a faulty control and verify a repair after reload. |
-| Implement | d8e339e expense demo, 177cb64 [static server](../src/static.mjs) and [CLI](../cli.mjs). |
+| Implement | 5e59789 expense demo, f833de6 [static server](../src/static.mjs) and [CLI](../cli.mjs). |
 | Test | [CLI cases](../test/cli.test.mjs) and [browser report](../report.html). |
 | Debug | Root path failure and fix recorded below. |
 | Review | Equal counts can conceal changed values. Added exact string checks. Independent review pending. |
@@ -22,17 +22,17 @@ GFG names Understand and Automate publicly. The six intermediate headings below 
 ## Session record · 30 December 2026
 Prompt summaries below are paraphrases. Codex runtime identifies GPT-6 for this session. Exact UI model setting and reasoning effort were not independently captured. No model switches or optimization claims are asserted. Check the original session before submission.
 
-### d8e339e · First experiment
+### 5e59789 · First experiment
 Request: create the project and test the upgrade idea. Codex wrote a synthetic ledger and ran a controlled browser experiment. Edge failed to start in the sandbox. Running in an approved temporary profile succeeded. Both fresh builds retained one item. The faulty migration lost all 100 rows and the repair kept every ID and amount. See [experiment notes](../docs/experiment-01.md).
 
-### 177cb64 · Reusable CLI
+### f833de6 · Reusable CLI
 Request: proceed to two builds and a custom journey. Codex generalized the runner and added a separate notes fixture. A deterministic browser comparison avoids asking a model to judge whether saved data matches.
 
 Command: `npm test` on Windows with Node 24 and headless Edge. First run passed the missing-directory test but both real build tests failed during navigation. Stripping the leading slash produced an empty path for the root. The server now maps that path to index.html.
 
 Rerun exit 0. Three CLI assertions passed. Missing input returned 2. The broken migration returned 1 and changed "Collect parcel" to "collect parcel" while counts remained 2/2/2. The repaired migration returned 0 with both rows unchanged. Four ledger outcomes matched expectations.
 
-### cce70e1 · Dashboard and regression evidence · 30 December 2026
+### b371d9f · Dashboard and regression evidence · 30 December 2026
 
 Request summary: build the dashboard, regression reports and visual evidence and maintain GFG records. The user selected this milestone. Codex implemented and tested the report in this session. Model family GPT-6, exact UI variant and effort setting unavailable. No change of model recorded.
 
@@ -51,6 +51,20 @@ node cli.mjs --before examples/notes/v1 --after examples/notes/broken --journey 
 Expected and observed exit 1 with counts 2/2/2. The first value changed from “Collect parcel” to “collect parcel”. No page errors. The generated report existed on disk.
 
 Limitations: screenshots cover the viewport. Positions are compared without matching record identity across reordering. Browser validation was local and used synthetic examples. The mobile preview is a resized desktop browser. Hosted CI and a public release are still pending.
+
+### a0d284c · Live deployment and draft tests · 30 December 2026
+
+The participant requested open-tab deployment tests, unsaved-form checks, automatic repair prompts and a completed release. Codex used the same GPT-6 session. Exact model selector and reasoning effort were unavailable. A deterministic local prompt template keeps page data out of model instructions and permits offline use.
+
+**Plan and implementation.** The old runner always reloaded before observing the baseline, which would destroy in-memory edits. The [runner](../src/upgrade.mjs) now lets a journey act between the server switch and the reload. The [preview journey](../examples/editor/tab.mjs) confirms the original module in a separate tab so the main document makes its first import after deployment. The baseline image shows the untouched editor. The baseline value comes from the probe. The [draft journey](../examples/editor/draft.mjs) checks a synthetic textarea through an update notification and reload.
+
+**Test and debug.** Local Windows Edge, Node 24, `npm test` exited 0. Ten journeys returned six passes and four intended failures. The old tab received HTTP 404 for preview-v1.js and recovered on reload. Keeping the old asset fixed the live interaction. The broken draft build kept one field at all three stages but its value became empty after reload. Restoring session storage kept the exact text. All repaired controls passed.
+
+**Review and automation.** [Dashboard tests](../test/dashboard.mjs) check all 30 captures, per-stage filters, exports, narrow-screen overflow and absence of sample draft text in the repair download. [Prompt generation](../src/report.mjs) uses counts and categories. No external AI request is made. The first dashboard milestone above describes the earlier six-journey version. Current images are from the ten-journey suite.
+
+[Missing asset](tab.png) · [Draft loss](draft.png) · [Interactive report](../report.html) · [Release](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0)
+
+**Publication.** The participant approved the public repository and release. The public history uses a GitHub no-reply identity. Dates, messages and source trees were preserved. This index references the public commit IDs.
 
 ## Record for each upcoming milestone
 Append date, task, sanitized prompt summary, actual model and effort setting if visible, reason for choice, Codex capability used, human decision, changed files, commit, command, measured result, failures, correction and remaining risks. Link sanitized artifacts. Keep unavailable information explicit.
