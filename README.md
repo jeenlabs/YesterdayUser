@@ -54,4 +54,6 @@ A mismatch, page exception or HTTP error for a script, stylesheet or document fa
 
 Run only trusted code. Journey modules execute as Node programs. Use synthetic input and dedicated build directories. Pages can access the network. Review screenshots, observed strings and errors before sharing. Service workers are blocked and local assets use no-store. This tool does not simulate a CDN, backend migration, SPA fallback routing or every browser cache policy. The draft example uses a non-sensitive sample field only.
 
-[Original experiment](docs/experiment-01.md) · [Automated checks](https://github.com/jeenlabs/YesterdayUser/actions)
+[Original experiment](docs/experiment-01.md) · [Optional CI template](docs/browser-checks.yml.example)
+
+Automation runs locally through `npm test`. The hosted workflow is inactive. A maintainer with workflow permissions can review the template and install it as `.github/workflows/check.yml`.

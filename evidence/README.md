@@ -12,12 +12,12 @@ GFG names Understand and Automate publicly. The six intermediate headings below 
 |---|---|
 | Understand | Problem above and [experiment question](../docs/experiment-01.md). |
 | Plan | Compare new and returning profiles, keep a faulty control and verify a repair after reload. |
-| Implement | 5e59789 expense demo, f833de6 [static server](../src/static.mjs) and [CLI](../cli.mjs). |
+| Implement | 5e59789 expense demo, 285435f [static server](../src/static.mjs) and [CLI](../cli.mjs). |
 | Test | [CLI cases](../test/cli.test.mjs) and [browser report](../report.html). |
 | Debug | Root path failure and fix recorded below. |
 | Review | Equal counts can conceal changed values. Added exact string checks. Independent review pending. |
 | Release | Local runnable prototype only. Clean checkout verification and tagged release pending. |
-| Automate | [GitHub Actions workflow](../.github/workflows/check.yml) configured. Hosted run pending. |
+| Automate | [GitHub Actions workflow](../docs/browser-checks.yml.example) saved as an inactive template. Hosted workflow publication requires additional GitHub permissions. |
 
 ## Session record · 30 December 2026
 Prompt summaries below are paraphrases. Codex runtime identifies GPT-6 for this session. Exact UI model setting and reasoning effort were not independently captured. No model switches or optimization claims are asserted. Check the original session before submission.
@@ -25,14 +25,14 @@ Prompt summaries below are paraphrases. Codex runtime identifies GPT-6 for this 
 ### 5e59789 · First experiment
 Request: create the project and test the upgrade idea. Codex wrote a synthetic ledger and ran a controlled browser experiment. Edge failed to start in the sandbox. Running in an approved temporary profile succeeded. Both fresh builds retained one item. The faulty migration lost all 100 rows and the repair kept every ID and amount. See [experiment notes](../docs/experiment-01.md).
 
-### f833de6 · Reusable CLI
+### 285435f · Reusable CLI
 Request: proceed to two builds and a custom journey. Codex generalized the runner and added a separate notes fixture. A deterministic browser comparison avoids asking a model to judge whether saved data matches.
 
 Command: `npm test` on Windows with Node 24 and headless Edge. First run passed the missing-directory test but both real build tests failed during navigation. Stripping the leading slash produced an empty path for the root. The server now maps that path to index.html.
 
 Rerun exit 0. Three CLI assertions passed. Missing input returned 2. The broken migration returned 1 and changed "Collect parcel" to "collect parcel" while counts remained 2/2/2. The repaired migration returned 0 with both rows unchanged. Four ledger outcomes matched expectations.
 
-### b371d9f · Dashboard and regression evidence · 30 December 2026
+### 073f030 · Dashboard and regression evidence · 30 December 2026
 
 Request summary: build the dashboard, regression reports and visual evidence and maintain GFG records. The user selected this milestone. Codex implemented and tested the report in this session. Model family GPT-6, exact UI variant and effort setting unavailable. No change of model recorded.
 
@@ -52,7 +52,7 @@ Expected and observed exit 1 with counts 2/2/2. The first value changed from “
 
 Limitations: screenshots cover the viewport. Positions are compared without matching record identity across reordering. Browser validation was local and used synthetic examples. The mobile preview is a resized desktop browser. Hosted CI and a public release are still pending.
 
-### a0d284c · Live deployment and draft tests · 30 December 2026
+### b0dd610 · Live deployment and draft tests · 30 December 2026
 
 The participant requested open-tab deployment tests, unsaved-form checks, automatic repair prompts and a completed release. Codex used the same GPT-6 session. Exact model selector and reasoning effort were unavailable. A deterministic local prompt template keeps page data out of model instructions and permits offline use.
 
@@ -64,7 +64,7 @@ The participant requested open-tab deployment tests, unsaved-form checks, automa
 
 [Missing asset](tab.png) · [Draft loss](draft.png) · [Interactive report](../report.html) · [Release](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0)
 
-**Publication.** The participant approved the public repository and release. The public history uses a GitHub no-reply identity. Dates, messages and source trees were preserved. This index references the public commit IDs.
+**Publication.** The participant approved the public repository and release. The public history uses a GitHub no-reply identity. Dates and messages were preserved. The workflow moved to an inactive example because the GitHub token lacks workflow permission. This index references the public commit IDs.
 
 ## Record for each upcoming milestone
 Append date, task, sanitized prompt summary, actual model and effort setting if visible, reason for choice, Codex capability used, human decision, changed files, commit, command, measured result, failures, correction and remaining risks. Link sanitized artifacts. Keep unavailable information explicit.
