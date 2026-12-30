@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Replay upgrades in Playwright. Compare saved data, open tabs and drafts before and after a web release.">
+<title>YesterdayUser — Upgrade testing with Playwright</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap"><a class="brand" href="#top"><svg width="33" height="33" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v8h8M5 13a12 12 0 1 1 1 10M17 10v7l5 3"/></svg>YesterdayUser</a>
+<nav><a href="#results">Field tests</a><a href="#demo">Demo</a><a href="#start">Quick start</a></nav>
+<a class="repo" href="https://github.com/jeenlabs/YesterdayUser">GitHub ↗</a></header>
+<main id="top">
+<section class="hero wrap">
+<div class="lead">
+<div class="tag"><span></span> PLAYWRIGHT &nbsp;/&nbsp; RELEASE TESTING</div>
+<h1>What breaks<br>for <em>returning</em><br><em>users?</em></h1>
+<p>Test a new build with yesterday’s browser state. Catch missing records, broken tabs and lost drafts before your users do.</p>
+<div class="actions"><a class="primary" href="compatibility.html">Explore the report <span>↗</span></a><a class="watch" href="#demo">▷ &nbsp;Watch 48s demo</a></div>
+</div>
+<div class="visual">
+<div class="dots"></div>
+<div class="panel">
+<div class="toolbar"><span class="lights">● ● ●</span><span>TodoMVC &nbsp;/&nbsp; Upgrade replay</span><span>01</span></div>
+<div class="inside">
+<div class="steps" aria-label="Recorded checkpoints"><button aria-pressed="false">Before</button><button aria-pressed="true">Upgrade</button><button aria-pressed="false">Reload</button></div>
+<div id="record" aria-live="polite">
+<div class="big"><strong id="visible">0</strong><span>of 2 tasks visible</span><b id="badge">FAIL</b></div>
+<div class="ledger"><div><small>STORED TASKS</small><small>ON SCREEN</small></div>
+<div><span>☑ &nbsp; Check release notes</span><b>Missing</b></div>
+<div><span>☐ &nbsp; Verify draft</span><b>Missing</b></div></div>
+<code id="log">data.forEach is not a function</code>
+</div>
+<div class="foot"><span id="hash">build 25a9e31</span><button id="replay">↻ &nbsp; Replay test</button></div>
+</div></div>
+<small class="legend">RECORDED RESULT &nbsp; / &nbsp; TWO HISTORICAL REVISIONS</small>
+</div>
+</section>
+<div class="paper"><section id="results" class="wrap">
+<div class="tag">01 &nbsp; / &nbsp; FIELD TESTS</div>
+<h2>Both builds passed alone.<br>One upgrade failed.</h2>
+<p>We ran each version against itself first. All four controls passed. Then we switched versions without clearing the browser.</p>
+<div class="table">
+<div><strong>TodoMVC</strong><span>604a76c → 25a9e31</span><b class="fail">2 → 0 visible</b></div>
+<p>Both tasks stayed in storage. The newer revision expected an array and couldn’t display the old object. This finding covers these historical revisions only.</p>
+<div><strong>IT-Tools</strong><span>May → October 2024</span><b class="pass">Preference kept</b></div>
+<p>The interface kept French as the selected language through both the upgrade and a second reload.</p>
+</div>
+<div class="links"><a href="compatibility.html">Inspect all six runs ↗</a><a href="https://github.com/jeenlabs/YesterdayUser/tree/main/compatibility">Reproduce the tests ↗</a></div>
+</section></div>
+<section id="demo" class="wrap">
+<div class="tag">02 &nbsp; / &nbsp; WALKTHROUGH</div><h2>See the failure and the fix.</h2>
+<p>Follow a broken upgrade, compare screenshots and inspect a repair prompt. The final two examples use independently maintained apps.</p>
+<video controls playsinline preload="metadata" poster="poster.png" aria-label="YesterdayUser captioned walkthrough, 48 seconds, silent" src="demo.mp4"></video>
+<div class="links"><a href="report.html">Try the 10 demo journeys ↗</a><a href="demo.mp4" download>Download MP4 ↓</a><a href="transcript.txt">Read transcript ↗</a></div>
+</section>
+<div class="paper"><section id="start" class="wrap">
+<div class="tag">03 &nbsp; / &nbsp; QUICK START</div><h2>Run it locally.</h2>
+<p>Install Node.js 24 and Git. Run the included examples, then substitute your own trusted static builds and browser journey. No API key required.</p>
+<div class="shell"><button id="copy">Copy</button><pre id="commands">git clone https://github.com/jeenlabs/YesterdayUser.git
+cd YesterdayUser
+npm ci
+npx playwright install chromium
+npm test</pre></div>
+<p>Open <code>report.html</code> after the run. Four intentional regressions should appear alongside six passing journeys.</p>
+<div class="links"><a href="https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0">Download v1.0.0 ↗</a><a href="https://github.com/jeenlabs/YesterdayUser#write-a-journey">Write a journey ↗</a></div>
+</section></div>
+</main>
+<footer class="wrap"><strong>YesterdayUser</strong><a href="https://github.com/jeenlabs/YesterdayUser/blob/main/evidence/README.md">Codex Evidence Pack ↗</a></footer>
+<script src="site.js"></script></body></html>
