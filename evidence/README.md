@@ -54,7 +54,7 @@ Limitations: screenshots cover the viewport. Positions are compared without matc
 
 ### b0dd610 · Live deployment and draft tests · 30 December 2026
 
-The participant requested open-tab deployment tests, unsaved-form checks, automatic repair prompts and a completed release. Codex used the same GPT-6 session. Exact model selector and reasoning effort were unavailable. A deterministic local prompt template keeps page data out of model instructions and permits offline use.
+The participant requested open-tab deployment tests, unsaved-form checks, automatic repair prompts and a completed release. Codex thread metadata checked during release preparation reported model `gpt-6.3-astra` and effort `low`. This is a current setting, not a per-turn history. The existing setting was retained. Browser assertions, a clean installation and an explicit negative control for each regression provide repeatable verification. The local prompt template avoids model calls, cost and sending form values off-device.
 
 **Plan and implementation.** The old runner always reloaded before observing the baseline, which would destroy in-memory edits. The [runner](../src/upgrade.mjs) now lets a journey act between the server switch and the reload. The [preview journey](../examples/editor/tab.mjs) confirms the original module in a separate tab so the main document makes its first import after deployment. The baseline image shows the untouched editor. The baseline value comes from the probe. The [draft journey](../examples/editor/draft.mjs) checks a synthetic textarea through an update notification and reload.
 
@@ -65,6 +65,10 @@ The participant requested open-tab deployment tests, unsaved-form checks, automa
 [Missing asset](tab.png) · [Draft loss](draft.png) · [Interactive report](../report.html) · [Release](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0)
 
 **Publication.** The participant approved the public repository and release. The public history uses a GitHub no-reply identity. Dates and messages were preserved. The workflow moved to an inactive example because the GitHub token lacks workflow permission. This index references the public commit IDs.
+
+### Release validation · 30 December 2026
+
+A new clone of [public code a632243](https://github.com/jeenlabs/YesterdayUser/tree/a632243) installed with `npm ci --no-audit --no-fund` and passed `npm test` in headless Edge. The three CLI tests passed. All ten expected journey outcomes and the dashboard checks passed. Only documentation changed between this check and the release tag. Hosted CI is inactive. The public challenge page does not enumerate the middle six stage names.
 
 ## Record for each upcoming milestone
 Append date, task, sanitized prompt summary, actual model and effort setting if visible, reason for choice, Codex capability used, human decision, changed files, commit, command, measured result, failures, correction and remaining risks. Link sanitized artifacts. Keep unavailable information explicit.
