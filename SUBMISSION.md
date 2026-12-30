@@ -15,7 +15,8 @@ YesterdayUser tests how an application update affects a returning user. A develo
 ## Final checks
 - [ ] Review signed-in form for additional fields and exact dates. Keep participant details outside Git.
 - [x] Public history uses GitHub no-reply attribution. Clean public clone passed local automated tests. Hosted CI is inactive.
-- [ ] Test links while signed out, submit through the official form and save confirmation privately.
+- [x] Repository, release and evidence URLs returned HTTP 200 while signed out. Both release downloads matched the originals.
+- [ ] Submit through the official form and save confirmation privately.
 
 ## Judging map
 | Criterion | Points | Evidence and gaps |

@@ -70,5 +70,7 @@ The participant requested open-tab deployment tests, unsaved-form checks, automa
 
 A new clone of [public code a632243](https://github.com/jeenlabs/YesterdayUser/tree/a632243) installed with `npm ci --no-audit --no-fund` and passed `npm test` in headless Edge. The three CLI tests passed. All ten expected journey outcomes and the dashboard checks passed. Only documentation changed between this check and the release tag. Hosted CI is inactive. The public challenge page does not enumerate the middle six stage names.
 
+**Post-release check.** The [v1.0.0 tag](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0) points to 185c39f. Anonymous requests returned HTTP 200 for the repository, release and evidence. The downloaded ZIP and standalone HTML matched their local originals by SHA-256. No contest entry was sent.
+
 ## Record for each upcoming milestone
 Append date, task, sanitized prompt summary, actual model and effort setting if visible, reason for choice, Codex capability used, human decision, changed files, commit, command, measured result, failures, correction and remaining risks. Link sanitized artifacts. Keep unavailable information explicit.
