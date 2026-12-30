@@ -32,5 +32,25 @@ Command: `npm test` on Windows with Node 24 and headless Edge. First run passed 
 
 Rerun exit 0. Three CLI assertions passed. Missing input returned 2. The broken migration returned 1 and changed "Collect parcel" to "collect parcel" while counts remained 2/2/2. The repaired migration returned 0 with both rows unchanged. Four ledger outcomes matched expectations.
 
+### cce70e1 · Dashboard and regression evidence · 30 December 2026
+
+Request summary: build the dashboard, regression reports and visual evidence and maintain GFG records. The user selected this milestone. Codex implemented and tested the report in this session. Model family GPT-6, exact UI variant and effort setting unavailable. No change of model recorded.
+
+Design decision: use deterministic comparisons for release decisions and Playwright screenshots for human inspection. This keeps the HTML readable offline without sending data to another service. Custom screenshots require an explicit flag. Codex inspected the runner, edited the [capture logic](../src/upgrade.mjs), [analysis](../src/report.mjs) and [dashboard](../report.template.html), ran browser checks and inspected the desktop output.
+
+**Local verification** — `npm test` exited 0 on Windows with Edge. Three CLI checks passed. Six journeys produced four passes and two intentional failures. The faulty ledger dropped 100 rows and the broken notes build lowercased both values while preserving the count. Both defects persisted after reload. The repaired builds preserved their baseline values.
+
+[Dashboard checks](../test/dashboard.mjs) decoded all 18 captures, verified filters, the reload diff, PNG and JSON downloads and horizontal fit at 375 pixels. [Interactive report](../report.html) · [Desktop preview](desktop.png) · [Mobile preview](mobile.png)
+
+Separate reproduction with a fresh output filename:
+
+```sh
+node cli.mjs --before examples/notes/v1 --after examples/notes/broken --journey examples/notes/journey.mjs --report notes.html
+```
+
+Expected and observed exit 1 with counts 2/2/2. The first value changed from “Collect parcel” to “collect parcel”. No page errors. The generated report existed on disk.
+
+Limitations: screenshots cover the viewport. Positions are compared without matching record identity across reordering. Browser validation was local and used synthetic examples. The mobile preview is a resized desktop browser. Hosted CI and a public release are still pending.
+
 ## Record for each upcoming milestone
 Append date, task, sanitized prompt summary, actual model and effort setting if visible, reason for choice, Codex capability used, human decision, changed files, commit, command, measured result, failures, correction and remaining risks. Link sanitized artifacts. Keep unavailable information explicit.
