@@ -1,0 +1,245 @@
+{
+  "browser": "159.0.4402.78",
+  "runs": [
+    {
+      "title": "TodoMVC · Control",
+      "build": "604a76c → 604a76c",
+      "status": "PASS",
+      "active": false,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "differences": [],
+      "changes": [],
+      "errors": [],
+      "storage": [
+        {
+          "format": "object",
+          "count": 2
+        },
+        {
+          "format": "object",
+          "count": 2
+        },
+        {
+          "format": "object",
+          "count": 2
+        }
+      ],
+      "observed": [
+        [
+          "done: Check release notes",
+          "open: Verify draft"
+        ],
+        [
+          "done: Check release notes",
+          "open: Verify draft"
+        ],
+        [
+          "done: Check release notes",
+          "open: Verify draft"
+        ]
+      ]
+    },
+    {
+      "title": "TodoMVC · Control",
+      "build": "25a9e31 → 25a9e31",
+      "status": "PASS",
+      "active": false,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "differences": [],
+      "changes": [],
+      "errors": [],
+      "storage": [
+        {
+          "format": "array",
+          "count": 2
+        },
+        {
+          "format": "array",
+          "count": 2
+        },
+        {
+          "format": "array",
+          "count": 2
+        }
+      ],
+      "observed": [
+        [
+          "done: Check release notes",
+          "open: Verify draft"
+        ],
+        [
+          "done: Check release notes",
+          "open: Verify draft"
+        ],
+        [
+          "done: Check release notes",
+          "open: Verify draft"
+        ]
+      ]
+    },
+    {
+      "title": "TodoMVC · Upgrade",
+      "build": "604a76c → 25a9e31",
+      "status": "FAIL",
+      "active": false,
+      "counts": [
+        2,
+        0,
+        0
+      ],
+      "differences": [
+        {
+          "stage": "upgraded",
+          "row": 1,
+          "expected": "done: Check release notes",
+          "actual": null
+        },
+        {
+          "stage": "persisted",
+          "row": 1,
+          "expected": "done: Check release notes",
+          "actual": null
+        }
+      ],
+      "changes": [
+        {
+          "stage": "upgraded",
+          "row": 1,
+          "expected": "done: Check release notes",
+          "actual": null
+        },
+        {
+          "stage": "upgraded",
+          "row": 2,
+          "expected": "open: Verify draft",
+          "actual": null
+        },
+        {
+          "stage": "persisted",
+          "row": 1,
+          "expected": "done: Check release notes",
+          "actual": null
+        },
+        {
+          "stage": "persisted",
+          "row": 2,
+          "expected": "open: Verify draft",
+          "actual": null
+        }
+      ],
+      "errors": [
+        "upgraded: data.forEach is not a function",
+        "persisted: data.forEach is not a function"
+      ],
+      "repair": "Investigate the selected YesterdayUser journey. Save records in the old build, reload to confirm them, switch builds on the same origin and reload twice.\nObserved counts: 2 → 0 → 0. Upgrade: 2 differences starting at position 1. Reload: 2 differences starting at position 1. Browser errors: 2.\nTrace serialization, migration and rendering. Compare values and order before writing the new format. Avoid overwriting legacy records on read failure.\nConfirm the cause before editing. Add a failing regression test and the smallest fix. Rerun the same journey. Require exact baseline values at both checkpoints and zero browser errors. Keep the original assertions.",
+      "storage": [
+        {
+          "format": "object",
+          "count": 2
+        },
+        {
+          "format": "object",
+          "count": 2
+        },
+        {
+          "format": "object",
+          "count": 2
+        }
+      ],
+      "observed": [
+        [
+          "done: Check release notes",
+          "open: Verify draft"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "title": "IT-Tools · Control",
+      "build": "May 2024 → May 2024",
+      "status": "PASS",
+      "active": false,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "differences": [],
+      "changes": [],
+      "errors": [],
+      "storage": [],
+      "observed": [
+        [
+          "Français"
+        ],
+        [
+          "Français"
+        ],
+        [
+          "Français"
+        ]
+      ]
+    },
+    {
+      "title": "IT-Tools · Control",
+      "build": "October 2024 → October 2024",
+      "status": "PASS",
+      "active": false,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "differences": [],
+      "changes": [],
+      "errors": [],
+      "storage": [],
+      "observed": [
+        [
+          "Français"
+        ],
+        [
+          "Français"
+        ],
+        [
+          "Français"
+        ]
+      ]
+    },
+    {
+      "title": "IT-Tools · Upgrade",
+      "build": "May 2024 → October 2024",
+      "status": "PASS",
+      "active": false,
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "differences": [],
+      "changes": [],
+      "errors": [],
+      "storage": [],
+      "observed": [
+        [
+          "Français"
+        ],
+        [
+          "Français"
+        ],
+        [
+          "Français"
+        ]
+      ]
+    }
+  ]
+}
