@@ -3,17 +3,23 @@ import {once} from 'node:events'
 
 // Serve both releases at one origin so the browser keeps its own state.
 export async function runUpgrade(browser, {before, after, prepare, observe}) {
-  let html = before
-  const server = createServer((req, res) => {
-    if (req.url !== '/') return res.writeHead(404).end()
-    res.writeHead(200, {'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store'})
-    res.end(html)
+  let release = before
+  const server = createServer(async (req, res) => {
+    try {
+      const asset = typeof release === 'function' ? await release(req.url) :
+        req.url === '/' && {data:release,type:'text/html; charset=utf-8'}
+      if (!asset) return res.writeHead(404).end()
+      res.writeHead(200, {'Content-Type':asset.type, 'Cache-Control':'no-store'})
+      res.end(asset.data)
+    } catch (error) {
+      res.writeHead(error.code === 'ENOENT' ? 404 : 400).end()
+    }
   })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   let context
   try {
-    context = await browser.newContext()
+    context = await browser.newContext({serviceWorkers:'block'})
     const page = await context.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
@@ -21,7 +27,7 @@ export async function runUpgrade(browser, {before, after, prepare, observe}) {
     await prepare(page)
     await page.reload()
     const baseline = await observe(page)
-    html = after
+    release = after
     await page.reload()
     const upgraded = await observe(page)
     await page.reload()

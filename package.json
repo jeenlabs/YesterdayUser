@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "node demo.mjs"
+    "test": "node --test test/*.test.mjs && node demo.mjs",
+    "check:notes": "node cli.mjs --before examples/notes/v1 --after examples/notes/fixed --journey examples/notes/journey.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.1"
