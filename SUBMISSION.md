@@ -19,9 +19,11 @@ YesterdayUser tests what happens to existing users when a web app updates. It ru
 - [x] [Runnable v1.0.0 release](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0) with setup steps and [offline report](report.html). Open the included HTML to inspect the examples without installing Node.
 
 ## Final checks
+- [ ] Compare the six working stage labels with any workshop or form instructions. Use the current [Evidence Pack](https://github.com/jeenlabs/YesterdayUser/blob/main/evidence/README.md) on main.
+- [ ] Confirm participant eligibility and registration details privately. The [program FAQ](https://www.geeksforgeeks.org/build-with-codex) describes the audience as working software professionals with at least one year of full-time experience.
 - [ ] Review signed-in form for additional fields and exact dates. Keep participant details outside Git.
 - [x] Public history uses GitHub no-reply attribution. Clean public clone passed local automated tests. Hosted CI is inactive.
-- [x] Repository, release and evidence URLs returned HTTP 200 while signed out. Both release downloads matched the originals.
+- [x] The four release assets matched their local originals. The released source and site ZIP passed fresh tests. Use the release URL for the runnable deliverable while GitHub Pages is unverified.
 - [ ] Submit through the official form and save confirmation privately.
 
 ## Judging map
@@ -29,7 +31,7 @@ YesterdayUser tests what happens to existing users when a web app updates. It ru
 |---|---:|---|
 | Lifecycle |30| [Stage index](evidence/README.md), commits and runnable release. |
 | Codex capability fit |25| Repository inspection, implementation, real browser tests and failure diagnosis. |
-| Model and effort choices |20| [Session log](evidence/README.md). Missing settings require verification. |
+| Model and effort choices |20| [Session log](evidence/README.md) records the verified thread setting and why it was retained. Earlier per-turn settings are unknown. |
 | Engineering |15| [CLI checks](test/cli.test.mjs), [dashboard checks](test/dashboard.mjs), [demo](report.html), [optional CI template](docs/browser-checks.yml.example). |
 | Problem and originality |10| [Two independently maintained apps](compatibility/README.md), four controls, two upgrades. No external user study. |
 

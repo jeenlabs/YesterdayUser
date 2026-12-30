@@ -17,7 +17,21 @@ GFG names Understand and Automate publicly. The six intermediate headings below 
 | Debug | Root path failure and fix recorded below. |
 | Review | Equal counts can conceal changed values. Added exact string checks. Independent review pending. |
 | Release | [Runnable v1.0.0](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0), [website ZIP](https://github.com/jeenlabs/YesterdayUser/releases/download/v1.0.0/YesterdayUser-site.zip) and [captioned demo](https://github.com/jeenlabs/YesterdayUser/releases/download/v1.0.0/demo.mp4). |
-| Automate | [GitHub Actions workflow](../docs/browser-checks.yml.example) saved as an inactive template. Hosted workflow publication requires additional GitHub permissions. |
+| Automate | [npm test](../package.json) runs CLI checks, generates the report and tests the dashboard. [Field runner](../compatibility/run.mjs) checks six expected outcomes. [Site tests](../test/site.mjs) verify the replay, reports and video. [Hosted CI](../docs/browser-checks.yml.example) is an inactive example. |
+
+## Submission audit · 30 December 2026
+
+The participant requested a deployment check and a review against the [published challenge rules](https://www.geeksforgeeks.org/build-with-codex-access-code). Codex checked the public branch, release assets, stage evidence and deployment jobs. Thread metadata showed `gpt-6.3-astra` and `low` effort at the audit. The existing setting was retained because the release assertions, checksums and job states can be verified directly. The recorded setting does not establish the setting of earlier turns.
+
+| Verification | Observed result |
+|---|---|
+| Public v1.0.0 assets | Anonymous downloads of the source ZIP, website ZIP, video and HTML report matched local SHA-256 values. |
+| Released source | Clean Windows extraction followed by `npm ci --no-fund --no-audit` and `npm test` exited 0. Three CLI checks, ten expected journey outcomes including four negative controls and 30 captures passed verification in headless Edge. |
+| Website archive | [Website test](../test/site.mjs) passed against the extracted download, including 48-second playback, seeking, and both interactive reports. |
+| Independent applications | Reran `node compatibility/run.mjs` with the pinned builds. All six results matched the [published observations](../compatibility/results.json) exactly. The intentional fixture failures are separate from the observed historical TodoMVC incompatibility. |
+| Hosting | The gh-pages tree matched the site directory. The first build was superseded by a [retry](https://github.com/jeenlabs/YesterdayUser/actions/runs/52801647667). Use the [runnable release](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0) until the public site passes its checks. |
+
+Limits of the audit: no claim of historical model switching, external code review, all-browser compatibility or verified access to the signed-in form. The latest evidence is on main. The original release archive is a snapshot and predates the external-app checks.
 
 ## Session record · 30 December 2026
 Prompt summaries below are paraphrases. Codex runtime identifies GPT-6 for this session. Exact UI model setting and reasoning effort were not independently captured. No model switches or optimization claims are asserted. Check the original session before submission.
