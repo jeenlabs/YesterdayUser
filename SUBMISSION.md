@@ -5,7 +5,13 @@ Solo challenge. Workshop attended 27 December 2026 at 8 PM IST. GFG gives one mo
 [Official rules](https://www.geeksforgeeks.org/build-with-codex-access-code) · [Submission form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform)
 
 ## Entry summary
-YesterdayUser tests how an application update affects a returning user. A developer supplies two static builds and a browser journey. The runner checks saved data at the same origin before and after the upgrade and again after a reload. The included examples demonstrate complete loss and subtler changes to saved text.
+YesterdayUser tests what happens to existing users when a web app updates. It runs two static builds at one browser origin and compares saved records, old tabs and in-progress drafts. The report pairs screenshots with row-level differences and a local repair prompt. On two historical TodoMVC revisions, both same-version controls passed, but the upgrade left two tasks in storage and zero visible. An independent IT-Tools check preserved the selected language.
+
+## Judge walkthrough
+
+1. [Watch the 48-second video](https://github.com/jeenlabs/YesterdayUser/releases/download/v1.0.0/demo.mp4) or [read the transcript](site/transcript.txt).
+2. [Download the self-contained website](https://github.com/jeenlabs/YesterdayUser/releases/download/v1.0.0/YesterdayUser-site.zip). Extract the ZIP and open index.html. Select Explore the report to see the TodoMVC upgrade, then compare the same-version controls.
+3. [Review the pinned versions and measured values](compatibility/README.md). Test data is synthetic. No external application source is bundled.
 
 ## Official deliverables
 - [x] [Public repository](https://github.com/jeenlabs/YesterdayUser) with development history and [AGENTS.md](AGENTS.md).
@@ -25,6 +31,6 @@ YesterdayUser tests how an application update affects a returning user. A develo
 | Codex capability fit |25| Repository inspection, implementation, real browser tests and failure diagnosis. |
 | Model and effort choices |20| [Session log](evidence/README.md). Missing settings require verification. |
 | Engineering |15| [CLI checks](test/cli.test.mjs), [dashboard checks](test/dashboard.mjs), [demo](report.html), [optional CI template](docs/browser-checks.yml.example). |
-| Problem and originality |10| Two-build workflow and independent problem reports. Additional user feedback pending. |
+| Problem and originality |10| [Two independently maintained apps](compatibility/README.md), four controls, two upgrades. No external user study. |
 
 The checklist and evidence format are project conventions. The public rules do not specify these filenames or require a video.

@@ -3,7 +3,7 @@
 [Submission tracker](../SUBMISSION.md) · [Run instructions](../README.md)
 
 ## Problem and scope
-A developer can check a fresh install yet miss failures for existing users. [Vite #11804](https://github.com/vitejs/vite/issues/11804) and [Angular #70103](https://github.com/angular/angular/issues/70103) document related deployment issues involving active sessions. Our current fixtures test a narrower question about localStorage after reload. They do not reproduce those framework bugs. Playwright provides the browser primitives. YesterdayUser packages a same-origin build swap and record comparison into one command.
+A developer can check a fresh install yet miss failures for existing users. [Vite #11804](https://github.com/vitejs/vite/issues/11804) and [Angular #70103](https://github.com/angular/angular/issues/70103) document related deployment issues involving active sessions. Our synthetic examples exercise a missing script, unsaved drafts and saved records. They do not reproduce those exact framework issues. Independent app tests below measure a stored list and a language preference.
 
 ## Lifecycle index
 GFG names Understand and Automate publicly. The six intermediate headings below are working labels pending confirmation against workshop material.
@@ -16,7 +16,7 @@ GFG names Understand and Automate publicly. The six intermediate headings below 
 | Test | [CLI cases](../test/cli.test.mjs) and [browser report](../report.html). |
 | Debug | Root path failure and fix recorded below. |
 | Review | Equal counts can conceal changed values. Added exact string checks. Independent review pending. |
-| Release | Local runnable prototype only. Clean checkout verification and tagged release pending. |
+| Release | [Runnable v1.0.0](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0), [website ZIP](https://github.com/jeenlabs/YesterdayUser/releases/download/v1.0.0/YesterdayUser-site.zip) and [captioned demo](https://github.com/jeenlabs/YesterdayUser/releases/download/v1.0.0/demo.mp4). |
 | Automate | [GitHub Actions workflow](../docs/browser-checks.yml.example) saved as an inactive template. Hosted workflow publication requires additional GitHub permissions. |
 
 ## Session record · 30 December 2026
@@ -71,6 +71,20 @@ The participant requested open-tab deployment tests, unsaved-form checks, automa
 A new clone of [public code a632243](https://github.com/jeenlabs/YesterdayUser/tree/a632243) installed with `npm ci --no-audit --no-fund` and passed `npm test` in headless Edge. The three CLI tests passed. All ten expected journey outcomes and the dashboard checks passed. Only documentation changed between this check and the release tag. Hosted CI is inactive. The public challenge page does not enumerate the middle six stage names.
 
 **Post-release check.** The [v1.0.0 tag](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0) points to 185c39f. Anonymous requests returned HTTP 200 for the repository, release and evidence. The downloaded ZIP and standalone HTML matched their local originals by SHA-256. No contest entry was sent.
+
+### Field tests and product site · 30 December 2026
+
+The participant requested a website, demo video, independent compatibility tests and continuing evidence updates. Thread metadata at this milestone showed `gpt-6.3-astra` and `low` effort. The setting was retained for implementation. Repeated controls, direct inspection of storage shape and programmatic checks of observed values tested the conclusions independently of generated explanations.
+
+**c597fd0 · Compatibility.** Codex selected two pinned pairs, created journeys, staged public builds outside Git and ran `node compatibility/run.mjs <apps-directory>`. Six isolated sessions produced five passes and one regression. The same-version controls passed on both sides of each upgrade. The initial IT-Tools locator timed out. Inspecting the rendered selector identified .c-select-input, after which the saved French selection persisted. With TodoMVC, the page error initially suggested missing tasks. Adding a count of entries in storage showed that the data still existed. Both tasks stopped rendering as the expected storage format changed. This conclusion applies to the tested revisions and browser only.
+
+[Sources and setup](../compatibility/README.md) · [Measurements](../compatibility/results.json) · [Report with 18 captures](../site/compatibility.html)
+
+**a9ca944 · Presentation.** Codex built a static site with an illustrative replay of the recorded values, links to the full Playwright reports and a 48-second silent video. The video uses dashboard interactions with timed captions, a pointer overlay and a presentation layout. The opening overlay initially blocked a click. After removing its pointer handling we checked the encoded scenes and tested playback, seeking, filters and narrow screens. [Transcript](../site/transcript.txt) · [Website checks](../test/site.mjs)
+
+**Release checks.** A fresh public clone at a9ca944 passed npm ci and npm test. The [desktop](site-1400.png) and [mobile](site-390.png) previews show the recorded replay. The website test checked widths of 1400, 390 and 320 pixels, a 48-second playback duration, seeking and both reports. A navigation assertion originally matched two links, so the test now selects links by accessible name. The revised test passed locally.
+
+The original v1.0.0 source archive remains intact. Separate website and video assets were downloaded anonymously, verified against their SHA-256 digests and tested from the extracted directory. The [GitHub Pages job](https://github.com/jeenlabs/YesterdayUser/actions/runs/52799850160) was queued and its URL returned 404 during verification. Use the public ZIP and MP4 for review. An owner-only preview deployed successfully. No GFG form submission or external user study is claimed.
 
 ## Record for each upcoming milestone
 Append date, task, sanitized prompt summary, actual model and effort setting if visible, reason for choice, Codex capability used, human decision, changed files, commit, command, measured result, failures, correction and remaining risks. Link sanitized artifacts. Keep unavailable information explicit.

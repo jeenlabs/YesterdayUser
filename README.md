@@ -1,5 +1,9 @@
 # YesterdayUser
 
+[Offline website](https://github.com/jeenlabs/YesterdayUser/releases/download/v1.0.0/YesterdayUser-site.zip) · [48-second MP4 demo](https://github.com/jeenlabs/YesterdayUser/releases/download/v1.0.0/demo.mp4) · [Independent app results](compatibility/results.json)
+
+Extract the website ZIP and open index.html to replay the historical TodoMVC upgrade. The MP4 and both interactive reports work offline.
+
 Test what happens to people **already using your web app** when a deployment lands. YesterdayUser serves two static builds at one local address and checks what a real browser displays before the switch, during the upgrade and after a reload.
 
 [Download v1.0.0](https://github.com/jeenlabs/YesterdayUser/releases/tag/v1.0.0) · [Codex Evidence Pack](evidence/README.md) · [Submission checklist](SUBMISSION.md)
@@ -16,6 +20,12 @@ Download the release and open `report.html` in a browser. The standalone report 
 | Notes | Both notes change case with no count change | Keep exact text |
 | Open tab | An existing page requests a retired preview module and receives HTTP 404 | Serve the old module alongside the new one |
 | Unsaved draft | A draft survives the switch but vanishes on reload | Restore the synthetic draft from tab storage |
+
+## Beyond the fixtures
+
+Two historical TodoMVC versions each displayed two tasks when tested separately. After a switch between versions, both entries were still stored but neither rendered. In a separate run, IT-Tools preserved the selected language. All four same-version controls passed. See the [reproduction instructions and scope](compatibility/README.md) and [raw results](compatibility/results.json). These additional tests and the website live on main, outside the original v1.0.0 archive.
+
+Run `node test/site.mjs` after browser installation to check the local website. Pass the live URL with a trailing slash as an argument to test the deployed site.
 
 ## Reproduce from source
 
